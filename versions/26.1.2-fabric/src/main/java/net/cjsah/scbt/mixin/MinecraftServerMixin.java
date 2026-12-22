@@ -58,6 +58,9 @@ public abstract class MinecraftServerMixin implements ScoreboardToolFake {
         //#if MC >= 260200
         //$$ NotificationManager notificationManager,
         //#endif
+        //#if MC >= 260400
+        //$$ long minRekeyTimeMs,
+        //#endif
         CallbackInfo ci
     ) {
         this.scbt$scoreboardContext = new ScoreboardToolContext(this.getScoreboard());

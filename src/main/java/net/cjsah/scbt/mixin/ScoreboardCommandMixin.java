@@ -2,13 +2,11 @@ package net.cjsah.scbt.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.cjsah.scbt.command.ScoreboardToolCommand;
-import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.commands.ScoreboardCommand;
 import net.minecraft.world.scores.Objective;
@@ -18,6 +16,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.function.Predicate;
+
+//#if MC < 260400
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.commands.CommandBuildContext;
+//#endif
 
 @Mixin(ScoreboardCommand.class)
 public class ScoreboardCommandMixin {
@@ -48,10 +51,17 @@ public class ScoreboardCommandMixin {
     private static ArgumentBuilder<CommandSourceStack, ?> appendToolCriteria(
         RequiredArgumentBuilder<CommandSourceStack, ?> instance,
         ArgumentBuilder<CommandSourceStack, ?> argumentBuilder,
-        Operation<ArgumentBuilder<CommandSourceStack, ?>> original,
-        @Local CommandBuildContext commandBuildContext
+        Operation<ArgumentBuilder<CommandSourceStack, ?>> original
+        //#if MC < 260400
+        , @Local CommandBuildContext commandBuildContext
+        //#endif
     ) throws CommandSyntaxException {
-        ScoreboardToolCommand.registerCriteria(instance, commandBuildContext);
+        ScoreboardToolCommand.registerCriteria(
+            instance
+            //#if MC < 260400
+            , commandBuildContext
+            //#endif
+        );
         return original.call(instance, argumentBuilder);
     }
 

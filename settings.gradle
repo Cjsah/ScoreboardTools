@@ -39,4 +39,6 @@ for (String version : settings.get("versions")) {
     proj.setBuildFileName("../../common.gradle")
 }
 
-include(":ModWrapper")
+if (file("ModWrapper/build.gradle").isFile()) {
+    include(":ModWrapper")
+}

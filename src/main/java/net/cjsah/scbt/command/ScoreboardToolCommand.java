@@ -15,7 +15,6 @@ import net.cjsah.scbt.data.record.DummyRecordType;
 import net.cjsah.scbt.data.record.IScoreMapper;
 import net.cjsah.scbt.fake.ScoreboardToolFake;
 import net.cjsah.scbt.mixin.ScoreboardCommandInvoker;
-import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.ComponentArgument;
 import net.minecraft.commands.arguments.ObjectiveArgument;
@@ -29,6 +28,10 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
+//#if MC < 260400
+import net.minecraft.commands.CommandBuildContext;
+//#endif
+
 public class ScoreboardToolCommand {
 
     public static void registerBind(ArgumentBuilder<CommandSourceStack, ?> builder) throws CommandSyntaxException {
@@ -39,10 +42,24 @@ public class ScoreboardToolCommand {
             )));
     }
 
-    public static void registerCriteria(ArgumentBuilder<CommandSourceStack, ?> builder, CommandBuildContext commandContext) throws CommandSyntaxException {
+    public static void registerCriteria(
+        ArgumentBuilder<CommandSourceStack, ?> builder
+        //#if MC < 260400
+        , CommandBuildContext commandContext
+        //#endif
+    ) throws CommandSyntaxException {
+        //#if MC < 260400
         iteratorScore(builder, (node, scoreType, mapper) ->
-            resolveExecutor(node, commandContext, scoreType, mapper)
+            resolveExecutor(
+                node,
+                commandContext,
+                scoreType,
+                mapper
+            )
         );
+        //#else
+        //$$ iteratorScore(builder, ScoreboardToolCommand::resolveExecutor);
+        //#endif
     }
 
     private static ArgumentBuilder<CommandSourceStack, ?> iteratorScoreCommand(ScoreFunction<CommandContext<CommandSourceStack>> command) throws CommandSyntaxException {
@@ -72,10 +89,19 @@ public class ScoreboardToolCommand {
         }
     }
 
-    private static void resolveExecutor(ArgumentBuilder<CommandSourceStack, ?> builder, CommandBuildContext commandContext, ScoreType type, IScoreMapper scoreMapper) {
+    private static void resolveExecutor(
+        ArgumentBuilder<CommandSourceStack, ?> builder,
+        //#if MC < 260400
+        CommandBuildContext commandContext,
+        //#endif
+        ScoreType type, IScoreMapper scoreMapper) {
         builder
             .executes(context -> addObjective(context, type, scoreMapper, false))
-            .then(argument("displayName", ComponentArgument.textComponent(commandContext))
+            .then(argument("displayName", ComponentArgument.textComponent(
+                //#if MC < 260400
+                commandContext
+                //#endif
+                ))
                 .executes(context -> addObjective(context, type, scoreMapper, true))
             );
     }
