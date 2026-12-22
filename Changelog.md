@@ -1,3 +1,4 @@
-- Add support for minecraft 26.2
-- Add `/scoreboard objectives (bind/unbind)` command
-- Fixed the scoreboard failed to persist in minecraft versions 26.1+.
+- Add support for minecraft 26.3 $ 26.4
+- Rename modid from scoreboard-tools to scoreboard-tool
+- Add data fixer to preserve scoreboard bindings and rotation data
+- Improve text presentation
