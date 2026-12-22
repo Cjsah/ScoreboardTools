@@ -25,7 +25,9 @@ preprocess {
 	mc260200_fabric.link(mc260400_fabric, file('versions/mapping-26.3-26.4.txt'))
 
 	for (final def node in getNodes()) {
-		findProject(node.project).ext.mcVersion = node.mcVersion
+		def proj = findProject(node.project)
+		proj.ext.mcVersion = node.mcVersion
+		proj.ext.wrappableMod = true
 	}
 }
 
