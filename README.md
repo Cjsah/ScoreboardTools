@@ -1,4 +1,4 @@
-# ScoreboardTools
+# ScoreboardTool
 
 > Due to Fabric Api's data synchronization behavior, this mod does not register any new Scoreboard Criterion.
 > 

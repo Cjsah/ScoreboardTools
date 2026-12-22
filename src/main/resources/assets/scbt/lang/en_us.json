@@ -1,3 +1,27 @@
 {
+  "message.scoretool.clear": "Clear",
 
+  "message.scoretool.fake_player": "FakePlayerScore: %s",
+  "message.scoretool.fake_player.change": "Successfully %s FakePlayerScore.",
+
+  "message.scoretool.scheduler.objectives": "Objectives:",
+  "message.scoretool.scheduler.status": "Status: %s",
+  "message.scoretool.scheduler.time": "Schedule: %s",
+  "message.scoretool.scheduler.empty": "Empty",
+  "message.scoretool.scheduler.not_exist": "No scoreboard rotation in this slot.",
+
+  "message.scoretool.scheduler.add": "Successfully added %s to the scoreboard rotation for slot %s.",
+  "message.scoretool.scheduler.add.exist": "Slot %2$s already has %1$s in its scoreboard rotation.",
+  "message.scoretool.scheduler.remove": "Successfully removed %s from the scoreboard rotation for slot %s.",
+  "message.scoretool.scheduler.remove.not_exist": "%s is not in the scoreboard rotation for slot %s.",
+  "message.scoretool.scheduler.schedule": "Successfully set the rotation interval for slot %s to %s.",
+  "message.scoretool.scheduler.enabled": "Enabled scoreboard rotation for slot %s.",
+  "message.scoretool.scheduler.disabled": "Disabled scoreboard rotation for slot %s.",
+  "message.scoretool.scheduler.cleared": "Successfully cleared scoreboard rotation for slot %s.",
+
+  "message.scoretool.bind": "Successfully bound scoreboard %s.",
+  "message.scoretool.bind.exist": "Scoreboard %s is already bound to another objective criteria. Please unbind it first.",
+  "message.scoretool.bind.not_dummy": "Scoreboard %s is not a dummy objective and cannot be bound to objective criteria %s.",
+  "message.scoretool.unbind": "Successfully unbound scoreboard %s.",
+  "message.scoretool.unbind.not_exist": "Scoreboard %s is not bound to any objective criteria."
 }

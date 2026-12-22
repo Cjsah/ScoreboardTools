@@ -1,3 +1,27 @@
 {
-  
+  "message.scoretool.clear": "清空",
+
+  "message.scoretool.fake_player": "假人计分: %s",
+  "message.scoretool.fake_player.change": "已%s假人计分",
+
+  "message.scoretool.scheduler.objectives": "计分板:",
+  "message.scoretool.scheduler.status": "状态: %s",
+  "message.scoretool.scheduler.time": "滚动时间: %s",
+  "message.scoretool.scheduler.empty": "空",
+  "message.scoretool.scheduler.not_exist": "此槽位没有计分板轮换",
+
+  "message.scoretool.scheduler.add": "已将 %s 添加到 %s 的记分轮换中",
+  "message.scoretool.scheduler.add.exist": "%2$s 槽位的记分轮换已有 %1$s",
+  "message.scoretool.scheduler.remove": "已从 %2$s 槽位的记分轮换中移除 %1$s",
+  "message.scoretool.scheduler.remove.not_exist": "%s 不存在于 %s 槽位的记分轮换中",
+  "message.scoretool.scheduler.schedule": "已将 %s 槽位的轮换间隔调整为 %s",
+  "message.scoretool.scheduler.enabled": "已启用 %s 槽位的计分板轮换",
+  "message.scoretool.scheduler.disabled": "已禁用 %s 槽位的计分板轮换",
+  "message.scoretool.scheduler.cleared": "已清空 %s 槽位的计分板轮换",
+
+  "message.scoretool.bind": "已绑定计分板 %s",
+  "message.scoretool.bind.exist": "计分板 %s 已绑定到其他计分项，请先解绑",
+  "message.scoretool.bind.not_dummy": "计分板 %s 不属于 dummy 类型的计分项，无法绑定到计分类型 %s",
+  "message.scoretool.unbind": "已解绑计分板 %s",
+  "message.scoretool.unbind.not_exist": "计分板 %s 未绑定到任何计分项"
 }

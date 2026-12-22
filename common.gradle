@@ -44,7 +44,8 @@ dependencies {
         }
     }
 
-    autoImplementation "net.fabricmc:fabric-loader:${project.property("dependencies.fabric_loader")}"
+    autoImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    autoImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 loom {
