@@ -6,6 +6,7 @@
   "mixins": [
     "BlockItemMixin",
     "BucketItemMixin",
+    "DataFixersMixin",
     "FishingHookMixin",
     "FlintAndSteelItemMixin",
     "MinecraftServerMixin",

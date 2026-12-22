@@ -63,6 +63,10 @@ public class ScoreboardToolContext {
         this.setDirty();
     }
 
+    public boolean hasScoreBind(Objective objective) {
+        return this.scores.containsColumn(objective);
+    }
+
     public void addScoreBind(String name, ScoreType type, IScoreMapper scoreMapper) {
         Objective objective = this.scoreboard.getObjective(name);
         if (objective == null) return;
@@ -72,10 +76,6 @@ public class ScoreboardToolContext {
     public void addScoreBind(Objective objective, ScoreType type, IScoreMapper scoreMapper) {
         this.scores.put(type, objective, scoreMapper);
         this.setDirty();
-    }
-
-    public boolean hasScoreBind(Objective objective) {
-        return this.scores.containsColumn(objective);
     }
 
     public void saveScoreBind(Consumer<Table.Cell<ScoreType, Objective, IScoreMapper>> saver) {

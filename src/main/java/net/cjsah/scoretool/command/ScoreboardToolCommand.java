@@ -76,17 +76,15 @@ public class ScoreboardToolCommand {
         , CommandBuildContext commandContext
         //#endif
     ) throws CommandSyntaxException {
-        iteratorScore(
-            builder,
-            (node, scoreType, mapper) -> node
-                .executes(context -> addObjective(context, scoreType, mapper, false))
-                .then(argument("displayName", ComponentArgument.textComponent(
-                        //#if MC < 260400
-                        commandContext
-                        //#endif
-                    ))
-                    .executes(context -> addObjective(context, scoreType, mapper, true))
-                )
+        iteratorScore(builder, (node, scoreType, mapper) -> node
+            .executes(context -> addObjective(context, scoreType, mapper, false))
+            .then(argument("displayName", ComponentArgument.textComponent(
+                    //#if MC < 260400
+                    commandContext
+                    //#endif
+                ))
+                .executes(context -> addObjective(context, scoreType, mapper, true))
+            )
         );
     }
 
@@ -186,7 +184,7 @@ public class ScoreboardToolCommand {
             boolean contains = internal.contains(slot, objective);
             String translate = "message.scoretool.scheduler.remove";
 
-            if (contains)internal.remove(slot, objective);
+            if (contains) internal.remove(slot, objective);
             else translate += ".not_exist";
 
             feedback(context, Component.translatable(

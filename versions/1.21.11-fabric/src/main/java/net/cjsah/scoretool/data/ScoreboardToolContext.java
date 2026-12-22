@@ -56,6 +56,10 @@ public class ScoreboardToolContext {
             scoreboard.getOrCreatePlayerScore(player, objective, true).set(scoreMapper.mapValue(score)));
     }
 
+    public boolean hasScoreBind(Objective objective) {
+        return this.scores.containsColumn(objective);
+    }
+
     public void addScoreBind(Objective objective, ScoreType type, IScoreMapper scoreMapper) {
         this.scores.put(type, objective, scoreMapper);
         this.setDirty();
